@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""Map 5"""
+
+import sys
+
+for line in sys.stdin:
+    term, _, value = line.strip().partition("\t")
+    idf, docid, tfidf, norm = value.split()
+
+    partition_key = int(docid) % 3
+    output_value = f"{term} {idf} {docid} {tfidf} {norm}"
+    print(f"{partition_key}\t{output_value}")
