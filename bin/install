@@ -1,0 +1,21 @@
+#!/bin/bash
+
+# install script for EECS 485 Project 5: Search Engine
+# Usage: ./bin/install
+
+# Stop on errors and print commands
+set -Eeuxo pipefail
+set -x
+
+# Create virtual environment if it doesn't exist
+python3 -m venv env
+
+# Activate virtual environment
+source env/bin/activate
+
+# Install required packages
+pip install -r requirements.txt
+
+# Install backend packages
+pip install -e index_server
+pip install -e search_server
