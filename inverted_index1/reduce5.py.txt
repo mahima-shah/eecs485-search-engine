@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Reduce 5"""
+
+import sys
+import itertools
+
+def reduce_one_group(term, group):
+    postings = []
+    idf = None
+
+    for line in group:
+        _, value = line.strip().split("\t")
+        parts = value.split()
+        if idf is None:
+            idf = float(parts[1])
+        term = parts[0]
+        docid = parts[2]
+        tf = int(parts[3])
+        norm = float(parts[4])
+        postings.append((docid, tf, norm))
+
+    postings.sort(key=lambda x: x[0])
+
+    out = [term, str(idf)]
+    for docid, tf, norm in postings:
+        out.extend([docid, str(tf), str(norm)])
+    print(" ".join(out))
+
+def keyfunc(line):
+    return line.strip().split("\t")[1].split()[0]  # extract term
+
+def main():
+    grouped = {}
+    for line in sys.stdin:
+        term = keyfunc(line)
+        grouped.setdefault(term, []).append(line)
+
+    for term in sorted(grouped.keys()):
+        group = grouped[term]
+        reduce_one_group(term, group)
+
+if __name__ == "__main__":
+    main()
